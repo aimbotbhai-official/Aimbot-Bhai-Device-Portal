@@ -1,4 +1,4 @@
-=<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -538,7 +538,9 @@ tr:last-child td {border-bottom:0}
 const $ = id => document.getElementById(id);
 
 const ADMIN_PASS = "1212";
-const STORAGE_KEY = "device_submissions_local_v1";
+const SUPABASE_URL = "https://tmvwzoxweejgrbcayqyq.supabase.co";
+const SUPABASE_KEY = "sb_publishable_OXLNHzh9cPUJIQXdAB37uA_98cRo_VU";
+const SUPABASE_TABLE = "devices";
 
 const flags = {
   "Pakistan":"🇵🇰",
@@ -587,7 +589,7 @@ function escapeHTML(value) {
     ">":"&gt;",
     '"':"&quot;",
     "'":"&#39;"
-  })[char]);
+  }[char]));
 }
 
 function playClick() {
@@ -611,20 +613,6 @@ document.addEventListener("click", e => {
   if (e.target.closest("button")) playClick();
 });
 
-function readSubmissions() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? parsed : [];
-  } catch (e) {
-    return [];
-  }
-}
-
-function writeSubmissions(rows) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(rows));
-}
-
 function formatNow() {
   return new Intl.DateTimeFormat("en-GB", {
     day:"2-digit",
@@ -637,8 +625,56 @@ function formatNow() {
   }).format(new Date());
 }
 
+function getSupabaseHeaders() {
+  return {
+    "apikey": SUPABASE_KEY,
+    "Authorization": `Bearer ${SUPABASE_KEY}`,
+    "Content-Type": "application/json"
+  };
+}
+
+async function insertSubmissionToCloud(entry) {
+  const endpoint = `${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}`;
+  const res = await fetch(endpoint, {
+    method: "POST",
+    headers: {
+      ...getSupabaseHeaders(),
+      "Prefer": "return=representation"
+    },
+    body: JSON.stringify([entry])
+  });
+
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(errText || `HTTP ${res.status}`);
+  }
+
+  return await res.json();
+}
+
+async function fetchSubmissionsFromCloud() {
+  const endpoint = `${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?select=*&order=id.desc`;
+  const res = await fetch(endpoint, {
+    method: "GET",
+    headers: getSupabaseHeaders()
+  });
+
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(errText || `HTTP ${res.status}`);
+  }
+
+  const data = await res.json();
+  return Array.isArray(data) ? data.map(item => ({
+    date: item.submitted_at || item.date || "",
+    device: item.device_name || item.device || "",
+    ram: item.ram || "",
+    country: item.country || "Unknown"
+  })) : [];
+}
+
 // DEVICE SUBMISSION
-$("deviceForm").addEventListener("submit", function(e) {
+$("deviceForm").addEventListener("submit", async function(e) {
   e.preventDefault();
 
   const device = $("device").value.trim();
@@ -652,24 +688,28 @@ $("deviceForm").addEventListener("submit", function(e) {
 
   $("submitBtn").disabled = true;
   $("submitBtn").textContent = "SUBMITTING...";
-  showMessage("Submitting your information...","success");
+  showMessage("Submitting your information to cloud...","success");
 
-  const rows = readSubmissions();
-  rows.unshift({
-    date: formatNow(),
-    device,
-    ram,
-    country
-  });
-  writeSubmissions(rows);
+  try {
+    await insertSubmissionToCloud({
+      submitted_at: formatNow(),
+      device_name: device,
+      ram,
+      country
+    });
 
-  $("submitBtn").disabled = false;
-  $("submitBtn").textContent = "SUBMIT DEVICE INFORMATION →";
-  $("deviceForm").reset();
-  showMessage("✓ Registration submitted successfully!","success");
+    $("deviceForm").reset();
+    showMessage("✓ Registration submitted globally!","success");
 
-  if (isUnlocked) {
-    refreshAdminData();
+    if (isUnlocked) {
+      await refreshAdminData();
+    }
+  } catch (err) {
+    console.error("Supabase insert error:", err);
+    showMessage("Could not save to cloud. Check table 'devices' and RLS policies in Supabase.","error");
+  } finally {
+    $("submitBtn").disabled = false;
+    $("submitBtn").textContent = "SUBMIT DEVICE INFORMATION →";
   }
 });
 
@@ -691,7 +731,7 @@ $("adminPassword").addEventListener("keydown", function(e) {
   if (e.key === "Enter") loadAdmin();
 });
 
-function loadAdmin() {
+async function loadAdmin() {
   const password = $("adminPassword").value;
 
   if (!password) {
@@ -710,7 +750,7 @@ function loadAdmin() {
   $("adminMessage").style.display = "none";
 
   addAdminControls();
-  refreshAdminData();
+  await refreshAdminData();
 }
 
 function addAdminControls() {
@@ -740,15 +780,20 @@ function addAdminControls() {
   $("adminContent").prepend(controls);
 }
 
-function refreshAdminData() {
-  currentRows = readSubmissions();
-  renderAnalytics(currentRows);
-  renderRecords(currentRows);
+async function refreshAdminData() {
+  try {
+    currentRows = await fetchSubmissionsFromCloud();
+    renderAnalytics(currentRows);
+    renderRecords(currentRows);
+  } catch (err) {
+    console.error("Supabase fetch error:", err);
+    adminMessage("Failed to load cloud records. Verify 'devices' table exists in Supabase.","error");
+  }
 }
 
-function refreshAdminDataButton() {
-  refreshAdminData();
-  adminMessage("Dashboard updated successfully.","success");
+async function refreshAdminDataButton() {
+  await refreshAdminData();
+  adminMessage("Cloud dashboard updated successfully.","success");
 }
 
 function exportCSV() {
