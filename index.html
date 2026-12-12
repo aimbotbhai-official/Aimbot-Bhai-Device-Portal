@@ -1,0 +1,859 @@
+=<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIMBOT BHAI OFFICIAL | Device Registration</title>
+
+<style>
+:root {
+  --bg:#07111f;
+  --panel:#101e30;
+  --panel2:#14263c;
+  --blue:#168bff;
+  --cyan:#00d4ff;
+  --green:#00e6a0;
+  --text:#f2f7ff;
+  --muted:#91a5bd;
+  --border:rgba(130,180,230,.17);
+}
+
+*, *::before, *::after {box-sizing:border-box;margin:0;padding:0}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial, sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+body:before {
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at 15% 15%,rgba(0,130,255,.16),transparent 35%),
+    radial-gradient(circle at 85% 80%,rgba(0,220,190,.10),transparent 35%);
+  pointer-events:none;
+  z-index:-2;
+}
+
+.ambient {
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:-1;
+}
+
+.ambient span {
+  position:absolute;
+  color:rgba(0,180,255,.08);
+  font-size:12px;
+  letter-spacing:5px;
+  animation:float 18s linear infinite;
+  white-space:nowrap;
+}
+
+.ambient span:nth-child(1){top:15%;left:-20%;animation-duration:24s}
+.ambient span:nth-child(2){top:45%;left:-30%;animation-duration:30s}
+.ambient span:nth-child(3){top:75%;left:-20%;animation-duration:22s}
+
+@keyframes float {
+  from {transform:translateX(0)}
+  to {transform:translateX(150vw)}
+}
+
+.container {
+  width:min(680px,92%);
+  margin:45px auto;
+}
+
+.header {
+  text-align:center;
+  margin-bottom:28px;
+}
+
+.logo {
+  width:76px;
+  height:76px;
+  border-radius:23px;
+  margin:0 auto 15px;
+  display:grid;
+  place-items:center;
+  font-size:27px;
+  font-weight:900;
+  color:white;
+  background:linear-gradient(135deg,#087cff,#00d6c9);
+  box-shadow:0 0 35px rgba(0,160,255,.3);
+}
+
+.header h1 {
+  font-size:clamp(23px,5vw,34px);
+  letter-spacing:1px;
+}
+
+.header h1 span {color:var(--cyan)}
+
+.header p {
+  color:var(--muted);
+  margin-top:10px;
+  font-size:13px;
+  letter-spacing:2px;
+}
+
+.card {
+  background:linear-gradient(145deg,rgba(19,38,60,.97),rgba(9,23,39,.97));
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:27px;
+  box-shadow:0 18px 55px rgba(0,0,0,.3);
+}
+
+.card h2 {
+  font-size:19px;
+  margin-bottom:7px;
+}
+
+.subtitle {
+  font-size:13px;
+  color:var(--muted);
+  margin-bottom:24px;
+  line-height:1.5;
+}
+
+.field {margin-bottom:18px}
+
+label {
+  display:block;
+  font-size:13px;
+  font-weight:bold;
+  margin-bottom:9px;
+  color:#d7e8fa;
+}
+
+input,select {
+  width:100%;
+  height:49px;
+  border:1px solid var(--border);
+  border-radius:11px;
+  background:#091829;
+  color:white;
+  padding:0 14px;
+  outline:none;
+  font-size:14px;
+}
+
+input:focus,select:focus {
+  border-color:var(--cyan);
+  box-shadow:0 0 0 3px rgba(0,212,255,.09);
+}
+
+select option {
+  background:#102238;
+  color:white;
+}
+
+.main-btn {
+  width:100%;
+  height:51px;
+  border:0;
+  border-radius:11px;
+  background:linear-gradient(100deg,#087cff,#00b8d9);
+  color:white;
+  font-weight:800;
+  font-size:14px;
+  letter-spacing:1px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.main-btn:hover {filter:brightness(1.15);transform:translateY(-2px)}
+.main-btn:disabled {opacity:.55;cursor:wait;transform:none}
+
+.message {
+  display:none;
+  margin-top:17px;
+  padding:13px;
+  border-radius:10px;
+  font-size:13px;
+  text-align:center;
+  line-height:1.5;
+}
+
+.success {display:block;background:rgba(0,230,160,.1);color:#55ffc4;border:1px solid rgba(0,230,160,.25)}
+.error {display:block;background:rgba(255,70,90,.1);color:#ff8c9a;border:1px solid rgba(255,70,90,.25)}
+
+.trust {
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+  margin-top:17px;
+}
+
+.socials {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+  margin:25px 0;
+}
+
+.socials a {
+  text-decoration:none;
+  color:#dbeaff;
+  border:1px solid var(--border);
+  background:rgba(16,35,55,.8);
+  padding:11px 14px;
+  border-radius:10px;
+  font-size:12px;
+  transition:.2s;
+}
+
+.socials a:hover {
+  border-color:var(--cyan);
+  color:var(--cyan);
+  transform:translateY(-2px);
+}
+
+.footer {
+  text-align:center;
+  color:#72869e;
+  font-size:11px;
+  line-height:1.8;
+  margin:25px 0;
+}
+
+.admin-toggle {
+  display:block;
+  margin:20px auto 0;
+  background:none;
+  border:0;
+  color:#607890;
+  font-size:11px;
+  cursor:pointer;
+  padding:10px;
+}
+
+.admin-panel {
+  display:none;
+  margin-top:20px;
+}
+
+.admin-panel h2 {margin-bottom:17px}
+
+.admin-login {
+  display:flex;
+  gap:9px;
+  margin-bottom:18px;
+}
+
+.admin-login input {flex:1;min-width:0}
+
+.admin-login button {
+  padding:0 18px;
+  border:0;
+  border-radius:10px;
+  color:white;
+  background:#087cff;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.stats-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin:18px 0;
+}
+
+.stat-box {
+  padding:17px;
+  border-radius:13px;
+  background:#0a1b2d;
+  border:1px solid var(--border);
+}
+
+.stat-box small {
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  margin-bottom:9px;
+}
+
+.stat-box strong {
+  font-size:25px;
+  color:var(--cyan);
+}
+
+.analytics {
+  margin-top:20px;
+  padding:17px;
+  background:#0a1b2d;
+  border:1px solid var(--border);
+  border-radius:14px;
+}
+
+.analytics h3 {
+  font-size:15px;
+  margin-bottom:17px;
+}
+
+.country-row {margin:15px 0}
+
+.country-top {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  font-size:12px;
+  margin-bottom:8px;
+}
+
+.country-name {font-weight:bold}
+.country-percent {color:var(--green);white-space:nowrap}
+
+.bar-bg {
+  width:100%;
+  height:8px;
+  background:#20364d;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.bar-fill {
+  height:100%;
+  background:linear-gradient(90deg,#087cff,#00e6b1);
+  border-radius:20px;
+  transition:width .6s ease;
+}
+
+.table-wrap {
+  overflow-x:auto;
+  margin-top:20px;
+  border:1px solid var(--border);
+  border-radius:12px;
+}
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  font-size:12px;
+  min-width:480px;
+}
+
+th,td {
+  padding:12px 10px;
+  text-align:left;
+  border-bottom:1px solid var(--border);
+}
+
+th {background:#142b43;color:var(--cyan)}
+td {color:#d6e4f4}
+tr:last-child td {border-bottom:0}
+
+@media(max-width:500px) {
+  .container {margin:25px auto}
+  .card {padding:20px}
+  .admin-login {flex-direction:column}
+  .admin-login button {height:45px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="ambient">
+  <span>AIMBOT BHAI OFFICIAL • DEVICE REGISTRATION • WORLDWIDE</span>
+  <span>GLOBAL COMMUNITY • GAMING • TECHNOLOGY • OFFICIAL</span>
+  <span>CONNECT • REGISTER • COMMUNITY • AIMBOT BHAI</span>
+</div>
+
+<div class="container">
+
+  <header class="header">
+    <div class="logo">AB</div>
+    <h1>AIMBOT BHAI <span>OFFICIAL</span></h1>
+    <p>GLOBAL DEVICE REGISTRATION PORTAL</p>
+  </header>
+
+  <main class="card">
+
+    <h2>📱 Device Registration</h2>
+    <p class="subtitle">
+      Submit your device information to join our global community.
+      Select your country carefully.
+    </p>
+
+    <form id="deviceForm">
+
+      <div class="field">
+        <label for="device">Device Name</label>
+        <input id="device" type="text"
+          placeholder="Example: Infinix Note 40"
+          maxlength="80" required>
+      </div>
+
+      <div class="field">
+        <label for="ram">RAM</label>
+        <select id="ram" required>
+          <option value="">Select RAM</option>
+          <option>2 GB</option>
+          <option>3 GB</option>
+          <option>4 GB</option>
+          <option>6 GB</option>
+          <option>8 GB</option>
+          <option>12 GB</option>
+          <option>16 GB</option>
+          <option>24 GB</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="country">🌍 Select Your Country</label>
+        <select id="country" required>
+          <option value="">Choose your country</option>
+          <option value="Pakistan">🇵🇰 Pakistan</option>
+          <option value="India">🇮🇳 India</option>
+          <option value="Bangladesh">🇧🇩 Bangladesh</option>
+          <option value="Nepal">🇳🇵 Nepal</option>
+          <option value="Sri Lanka">🇱🇰 Sri Lanka</option>
+          <option value="Afghanistan">🇦🇫 Afghanistan</option>
+          <option value="Indonesia">🇮🇩 Indonesia</option>
+          <option value="Malaysia">🇲🇾 Malaysia</option>
+          <option value="Saudi Arabia">🇸🇦 Saudi Arabia</option>
+          <option value="United Arab Emirates">🇦🇪 United Arab Emirates</option>
+          <option value="Qatar">🇶🇦 Qatar</option>
+          <option value="Kuwait">🇰🇼 Kuwait</option>
+          <option value="Oman">🇴🇲 Oman</option>
+          <option value="Turkey">🇹🇷 Turkey</option>
+          <option value="United Kingdom">🇬🇧 United Kingdom</option>
+          <option value="United States">🇺🇸 United States</option>
+          <option value="Canada">🇨🇦 Canada</option>
+          <option value="Brazil">🇧🇷 Brazil</option>
+          <option value="Mexico">🇲🇽 Mexico</option>
+          <option value="Germany">🇩🇪 Germany</option>
+          <option value="France">🇫🇷 France</option>
+          <option value="Italy">🇮🇹 Italy</option>
+          <option value="Spain">🇪🇸 Spain</option>
+          <option value="Australia">🇦🇺 Australia</option>
+          <option value="Japan">🇯🇵 Japan</option>
+          <option value="South Korea">🇰🇷 South Korea</option>
+          <option value="China">🇨🇳 China</option>
+          <option value="Thailand">🇹🇭 Thailand</option>
+          <option value="Philippines">🇵🇭 Philippines</option>
+          <option value="Vietnam">🇻🇳 Vietnam</option>
+          <option value="South Africa">🇿🇦 South Africa</option>
+          <option value="Egypt">🇪🇬 Egypt</option>
+          <option value="Other">🌐 Other</option>
+        </select>
+      </div>
+
+      <button class="main-btn" id="submitBtn" type="submit">
+        SUBMIT DEVICE INFORMATION →
+      </button>
+
+      <div id="message" class="message"></div>
+
+    </form>
+
+    <p class="trust">🔒 Your information is submitted securely.</p>
+
+  </main>
+
+  <div class="socials">
+    <a href="https://youtube.com/@aimbotbhai.official?si=aPm6P4vCgNfYeuKp" target="_blank">▶ YouTube Official</a>
+    <a href="https://youtube.com/@aimbotbhaivipconfig?si=w0Tx0x_gbwMUevsr" target="_blank">▶ VIP Config</a>
+    <a href="https://whatsapp.com/channel/0029VbApo0j4yltRw7KdZh1T" target="_blank">◉ WhatsApp</a>
+    <a href="https://t.me/AimbotBhaiFF" target="_blank">✈ Telegram</a>
+    <a href="https://t.me/Aimbotbhaigroup" target="_blank">✈ Group</a>
+  </div>
+
+  <button class="admin-toggle" id="adminToggle">
+    PRIVATE ADMIN ACCESS
+  </button>
+
+  <section class="card admin-panel" id="adminPanel">
+
+    <h2>🔐 PRIVATE ADMIN DASHBOARD</h2>
+    <p class="subtitle">Authorized access only.</p>
+
+    <div class="admin-login">
+      <input id="adminPassword" type="password"
+        placeholder="Enter admin password">
+      <button id="adminLoginBtn" type="button">LOGIN</button>
+    </div>
+
+    <div id="adminMessage" class="message"></div>
+
+    <div id="adminContent" style="display:none">
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <small>TOTAL REGISTERED USERS</small>
+          <strong id="totalUsers">0</strong>
+        </div>
+        <div class="stat-box">
+          <small>COUNTRIES REPRESENTED</small>
+          <strong id="totalCountries">0</strong>
+        </div>
+      </div>
+
+      <div class="analytics">
+        <h3>🌍 COUNTRY-WISE ANALYTICS</h3>
+        <div id="countryStats">Loading analytics...</div>
+      </div>
+
+      <h3 style="margin-top:23px;font-size:15px">
+        📋 DEVICE REGISTRATION RECORDS
+      </h3>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date / Time</th>
+              <th>Device</th>
+              <th>RAM</th>
+              <th>Country</th>
+            </tr>
+          </thead>
+          <tbody id="adminResults"></tbody>
+        </table>
+      </div>
+
+    </div>
+
+  </section>
+
+  <footer class="footer">
+    © 2026 AIMBOT BHAI OFFICIAL<br>
+    GLOBAL COMMUNITY • ALL RIGHTS RESERVED
+  </footer>
+
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const ADMIN_PASS = "1212";
+const STORAGE_KEY = "device_submissions_local_v1";
+
+const flags = {
+  "Pakistan":"🇵🇰",
+  "India":"🇮🇳",
+  "Bangladesh":"🇧🇩",
+  "Nepal":"🇳🇵",
+  "Sri Lanka":"🇱🇰",
+  "Afghanistan":"🇦🇫",
+  "Indonesia":"🇮🇩",
+  "Malaysia":"🇲🇾",
+  "Saudi Arabia":"🇸🇦",
+  "United Arab Emirates":"🇦🇪",
+  "Qatar":"🇶🇦",
+  "Kuwait":"🇰🇼",
+  "Oman":"🇴🇲",
+  "Turkey":"🇹🇷",
+  "United Kingdom":"🇬🇧",
+  "United States":"🇺🇸",
+  "Canada":"🇨🇦",
+  "Brazil":"🇧🇷",
+  "Mexico":"🇲🇽",
+  "Germany":"🇩🇪",
+  "France":"🇫🇷",
+  "Italy":"🇮🇹",
+  "Spain":"🇪🇸",
+  "Australia":"🇦🇺",
+  "Japan":"🇯🇵",
+  "South Korea":"🇰🇷",
+  "China":"🇨🇳",
+  "Thailand":"🇹🇭",
+  "Philippines":"🇵🇭",
+  "Vietnam":"🇻🇳",
+  "South Africa":"🇿🇦",
+  "Egypt":"🇪🇬",
+  "Other":"🌐",
+  "Unknown":"🌐"
+};
+
+let isUnlocked = false;
+let currentRows = [];
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+function playClick() {
+  try {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContext) return;
+    const ctx = new AudioContext();
+    const oscillator = ctx.createOscillator();
+    const gain = ctx.createGain();
+    oscillator.connect(gain);
+    gain.connect(ctx.destination);
+    oscillator.frequency.value = 650;
+    gain.gain.setValueAtTime(.035,ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.07);
+    oscillator.start();
+    oscillator.stop(ctx.currentTime+.07);
+  } catch(e) {}
+}
+
+document.addEventListener("click", e => {
+  if (e.target.closest("button")) playClick();
+});
+
+function readSubmissions() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function writeSubmissions(rows) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(rows));
+}
+
+function formatNow() {
+  return new Intl.DateTimeFormat("en-GB", {
+    day:"2-digit",
+    month:"2-digit",
+    year:"numeric",
+    hour:"2-digit",
+    minute:"2-digit",
+    second:"2-digit",
+    hour12:false
+  }).format(new Date());
+}
+
+// DEVICE SUBMISSION
+$("deviceForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const device = $("device").value.trim();
+  const ram = $("ram").value;
+  const country = $("country").value;
+
+  if (!device || !ram || !country) {
+    showMessage("Please complete all fields.","error");
+    return;
+  }
+
+  $("submitBtn").disabled = true;
+  $("submitBtn").textContent = "SUBMITTING...";
+  showMessage("Submitting your information...","success");
+
+  const rows = readSubmissions();
+  rows.unshift({
+    date: formatNow(),
+    device,
+    ram,
+    country
+  });
+  writeSubmissions(rows);
+
+  $("submitBtn").disabled = false;
+  $("submitBtn").textContent = "SUBMIT DEVICE INFORMATION →";
+  $("deviceForm").reset();
+  showMessage("✓ Registration submitted successfully!","success");
+
+  if (isUnlocked) {
+    refreshAdminData();
+  }
+});
+
+function showMessage(text,type) {
+  const box = $("message");
+  box.textContent = text;
+  box.className = "message " + type;
+}
+
+// ADMIN PANEL
+$("adminToggle").addEventListener("click", function() {
+  const panel = $("adminPanel");
+  panel.style.display = panel.style.display === "block" ? "none" : "block";
+});
+
+$("adminLoginBtn").addEventListener("click", loadAdmin);
+
+$("adminPassword").addEventListener("keydown", function(e) {
+  if (e.key === "Enter") loadAdmin();
+});
+
+function loadAdmin() {
+  const password = $("adminPassword").value;
+
+  if (!password) {
+    adminMessage("Enter your admin password.","error");
+    return;
+  }
+
+  if (password !== ADMIN_PASS) {
+    adminMessage("Invalid password or access denied.","error");
+    return;
+  }
+
+  isUnlocked = true;
+  $("adminPassword").value = "";
+  $("adminContent").style.display = "block";
+  $("adminMessage").style.display = "none";
+
+  addAdminControls();
+  refreshAdminData();
+}
+
+function addAdminControls() {
+  if ($("adminControls")) return;
+
+  const controls = document.createElement("div");
+  controls.id = "adminControls";
+  controls.style.cssText = "display:flex;flex-wrap:wrap;gap:9px;margin:14px 0;";
+
+  const actions = [
+    ["REFRESH DATA", refreshAdminDataButton],
+    ["EXPORT CSV", exportCSV],
+    ["LOCK PANEL", lockAdminPanel]
+  ];
+
+  actions.forEach(([label, handler]) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = label;
+    btn.addEventListener("click", handler);
+    btn.style.cssText =
+      "padding:10px 14px;border:1px solid var(--border);border-radius:10px;" +
+      "background:#0a1b2d;color:var(--cyan);font-weight:bold;font-size:12px;cursor:pointer;";
+    controls.appendChild(btn);
+  });
+
+  $("adminContent").prepend(controls);
+}
+
+function refreshAdminData() {
+  currentRows = readSubmissions();
+  renderAnalytics(currentRows);
+  renderRecords(currentRows);
+}
+
+function refreshAdminDataButton() {
+  refreshAdminData();
+  adminMessage("Dashboard updated successfully.","success");
+}
+
+function exportCSV() {
+  if (!currentRows.length) {
+    adminMessage("No registrations available to export.","error");
+    return;
+  }
+
+  const headers = ["Date / Time", "Device", "RAM", "Country"];
+  const lines = [
+    headers,
+    ...currentRows.map(row => [
+      row.date ?? "",
+      row.device ?? "",
+      row.ram ?? "",
+      row.country ?? "Unknown"
+    ])
+  ];
+
+  const csv = lines.map(row =>
+    row.map(val => '"' + String(val).replace(/"/g, '""') + '"').join(",")
+  ).join("\r\n");
+
+  const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "device-registrations.csv";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function lockAdminPanel() {
+  isUnlocked = false;
+  currentRows = [];
+  $("adminContent").style.display = "none";
+  $("adminPassword").value = "";
+  $("adminMessage").style.display = "none";
+}
+
+function adminMessage(text,type) {
+  const box = $("adminMessage");
+  box.textContent = text;
+  box.className = "message " + type;
+}
+
+function renderAnalytics(rows) {
+  const counts = {};
+
+  rows.forEach(record => {
+    const country = record.country || "Unknown";
+    counts[country] = (counts[country] || 0) + 1;
+  });
+
+  const total = rows.length;
+  const countries = Object.entries(counts)
+    .sort((a,b) => b[1] - a[1]);
+
+  $("totalUsers").textContent = total;
+  $("totalCountries").textContent = countries.length;
+
+  if (!total) {
+    $("countryStats").textContent = "No registrations available yet.";
+    return;
+  }
+
+  $("countryStats").innerHTML = countries.map(([country,count]) => {
+    const percentage = (count / total * 100).toFixed(1);
+    const flag = flags[country] || "🌐";
+
+    return `
+      <div class="country-row">
+        <div class="country-top">
+          <span class="country-name">${flag} ${escapeHTML(country)}</span>
+          <span class="country-percent">${percentage}% (${count} users)</span>
+        </div>
+        <div class="bar-bg">
+          <div class="bar-fill" style="width:${percentage}%"></div>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderRecords(rows) {
+  $("adminResults").innerHTML = rows.map(record => {
+    const country = record.country || "Unknown";
+    const flag = flags[country] || "🌐";
+
+    return `
+      <tr>
+        <td>${escapeHTML(record.date)}</td>
+        <td>${escapeHTML(record.device)}</td>
+        <td>${escapeHTML(record.ram)}</td>
+        <td>${flag} ${escapeHTML(country)}</td>
+      </tr>
+    `;
+  }).join("");
+
+  if (!rows.length) {
+    $("adminResults").innerHTML =
+      '<tr><td colspan="4">No registrations found.</td></tr>';
+  }
+}
+</script>
+
+</body>
+</html>
